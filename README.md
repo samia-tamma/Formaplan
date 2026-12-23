@@ -8,7 +8,7 @@ Gérer un catalogue de formations et les inscriptions, avec un conseiller IA
 qui recommande des formations selon le besoin exprimé.
 
 ## Fonctionnalités
-- [ ] Refuser une inscription si la session est complète
+- [x] Refuser une inscription si la session est complète
 - [ ] Refuser une double inscription
 - [ ] Consulter et rechercher le catalogue
 - [ ] S'inscrire à une session
