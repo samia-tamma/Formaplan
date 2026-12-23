@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="FormaPlan.Domain/FormaPlan.Domain.csproj" />
+  <Project Path="FormaPlan.Tests/FormaPlan.Tests.csproj" />
+</Solution>
