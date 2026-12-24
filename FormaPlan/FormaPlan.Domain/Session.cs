@@ -6,9 +6,16 @@ public class Session(int capacity)
 
     public void Enroll(string email)
     {
+        if (_emails.Contains(email))
+        {
+            throw new InvalidOperationException("Email déjà inscrit"); 
+        }
+        
         if (_emails.Count >= capacity)
+        {
             throw new InvalidOperationException("Session complète.");
-
+        }
+        
         _emails.Add(email);
     }
 }
