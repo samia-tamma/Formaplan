@@ -6,7 +6,7 @@ public class Session(int capacity)
 
     public void Enroll(string email)
     {
-        if (_emails.Contains(email))
+        if (_emails.Contains(email,StringComparer.OrdinalIgnoreCase))
         {
             throw new InvalidOperationException("Email déjà inscrit"); 
         }
