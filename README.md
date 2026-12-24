@@ -9,7 +9,7 @@ qui recommande des formations selon le besoin exprimé.
 
 ## Fonctionnalités
 - [x] Refuser une inscription si la session est complète
-- [ ] Refuser une double inscription
+- [x] Refuser une double inscription
 - [ ] Consulter et rechercher le catalogue
 - [ ] S'inscrire à une session
 - [ ] Recevoir des recommandations de l'IA
