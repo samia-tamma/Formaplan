@@ -2,20 +2,20 @@
 
 public class Session(int capacity)
 {
-    private readonly List<string> _emails = [];
+    private readonly List<Enrollment> _enrollments = [];
+    public int Id { get; private set; }
+    public int Capacity { get; private set; } = capacity;
+    public IReadOnlyCollection<Enrollment> Enrollments => _enrollments;
 
     public void Enroll(string email)
     {
-        if (_emails.Contains(email,StringComparer.OrdinalIgnoreCase))
-        {
-            throw new InvalidOperationException("Email déjà inscrit"); 
-        }
+        if (_enrollments.Any(e => e.Email.Equals(email, StringComparison.OrdinalIgnoreCase)))
+           throw new InvalidOperationException("E-mail déjà inscrit.");
         
-        if (_emails.Count >= capacity)
-        {
+
+        if (_enrollments.Count >= Capacity)
             throw new InvalidOperationException("Session complète.");
-        }
-        
-        _emails.Add(email);
+
+        _enrollments.Add(new Enrollment(email));
     }
 }
