@@ -8,16 +8,12 @@ public class Session(int capacity)
     public IReadOnlyCollection<Enrollment> Enrollments => _enrollments;
 
     public void Cancel(string email)
-    {
+    {       
         var enrollmentToRemove = _enrollments.SingleOrDefault(e => e.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
-        if (enrollmentToRemove != null)
-        {
-            _enrollments.Remove(enrollmentToRemove);
-        }
-        else
-        {
+        if (enrollmentToRemove == null)
             throw new InvalidOperationException("Email non inscrit.");
-        }
+
+        _enrollments.Remove(enrollmentToRemove);
     }
 
     public void Enroll(string email)
