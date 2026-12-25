@@ -33,4 +33,17 @@ public class AdvisorTests
 
         Assert.That(result.Select(c => c.Title), Is.EqualTo(new[] { "SQL avancé" }));
     }
+
+    [Test]
+    public async Task Recommend_WhenAiOnlyInvents_ReturnsEmptyList()
+    {
+        var chat = new FakeChatClient(
+            """{"titles":["Cours inventé"],"reason":"Test"}""");
+        List<Course> catalog = [new("SQL avancé"), new("Angular")];
+
+        var result = await new CourseAdvisor(chat)
+            .RecommendAsync("Apprendre SQL", catalog);
+
+        Assert.That(result, Is.Empty);
+    }
 }
