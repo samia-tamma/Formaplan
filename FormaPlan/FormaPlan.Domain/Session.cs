@@ -11,8 +11,13 @@ public class Session(int capacity)
     {
         var enrollmentToRemove = _enrollments.SingleOrDefault(e => e.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
         if (enrollmentToRemove != null)
+        {
             _enrollments.Remove(enrollmentToRemove);
-
+        }
+        else
+        {
+            throw new InvalidOperationException("Email non inscrit.");
+        }
     }
 
     public void Enroll(string email)
@@ -26,4 +31,5 @@ public class Session(int capacity)
 
         _enrollments.Add(new Enrollment(email));
     }
+
 }

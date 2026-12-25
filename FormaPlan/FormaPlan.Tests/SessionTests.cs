@@ -56,4 +56,14 @@ public class SessionTests
         Assert.DoesNotThrow(() => session.Enroll("bruno@example.com"));
     }
 
+    [Test]
+    public void Cancel_WhenEmailNotEnrolled_IsRefused()
+    {
+        var session = new Session(capacity: 1);
+        session.Enroll("alice@example.com");
+        
+        Assert.Throws<InvalidOperationException>(
+            () => session.Cancel("bruno@example.com"));
+    }
+
 }
